@@ -4,9 +4,13 @@ Chuyển PDF, MOBI, AZW3, EPUB, CBZ, CBR và ảnh sang file vừa khít màn h�
 
 **Mở app: https://atoriash26.github.io/xuong-sach/**
 
+**Tải bản đầy đủ cho Windows: [Xuong-Sach.exe](https://github.com/AtoriasH26/xuong-sach/raw/tai-ve/Xuong-Sach.exe)** (khoảng 95 MB, chưa có chữ ký số nên Windows có thể hỏi lại ở lần mở đầu)
+
 - Chạy ngay trong Chrome hoặc Edge, không cần cài đặt hay tài khoản
 - Cắt lề, phóng to và làm nét bằng AI, khử răng cưa, bộ lọc màu
 - AI tô màu cho truyện đen trắng (mô hình [ColorUNet-Manga](https://huggingface.co/PianoNic/ColorUNet-Manga-61M), giấy phép MIT)
+- Tab Chia chap: AI đọc tên chap trên trang rồi tách file truyện lớn thành từng chap
+- Ước tính dung lượng trước khi chuyển, chọn mức nén ảnh, tự chia file quá lớn
 - Sách được xử lý trên máy của bạn, không gửi lên máy chủ nào
 - Lấy sách từ thư viện Calibre hoặc thư mục Google Drive trên máy (Chrome, Edge trên máy tính)
 - Có tab Hướng dẫn trong app
