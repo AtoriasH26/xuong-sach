@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Thành phần mã nguồn mở: pdf.js (Apache-2.0), TensorFlow.js (Apache-2.0), foliate-js (MIT, John Factotum), fflate (MIT), node-unrar-js (MIT; UnRAR: chỉ dùng để giải nén), Real-ESRGAN (BSD-3-Clause, Xintao Wang), Be Vietnam Pro (OFL-1.1). Toàn văn giấy phép: giay-phep.txt -->
-<html lang="vi">
+<!-- Thành phần mã nguồn mở: pdf.js (Apache-2.0), TensorFlow.js (Apache-2.0), foliate-js (MIT, John Factotum), fflate (MIT), node-unrar-js (MIT; UnRAR: chỉ dùng để giải nén), sql.js (MIT), Real-ESRGAN (BSD-3-Clause, Xintao Wang), Be Vietnam Pro (OFL-1.1). Toàn văn giấy phép: giay-phep.txt -->
+<html lang="vi" data-wait>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -108,7 +108,7 @@ progress{appearance:none;width:100%;height:7px;border:0;border-radius:4px;overfl
 .hd.l::after,.hd.r::after{width:10px;height:38px}.hd.t::after,.hd.b::after{width:38px;height:10px}
 .shelf{grid-column:2/4;overflow:auto;padding:22px 28px 32px;min-height:0;background:var(--bg)}.shelf h1{font-size:32px;line-height:1.1;font-weight:700;margin:0 0 16px}.shelf p{margin:8px 0}.need{max-width:60ch}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar select{width:auto;max-width:260px}.bar .sp{flex:1}.bar input{width:280px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
-.shelf form{max-width:70ch}.shelf form div{display:flex;gap:10px}.shelf form button{white-space:nowrap}
+.shelf form,#caladd{max-width:70ch}#caladd{margin:14px 0;border-block:1px solid var(--line);padding:10px 0}#caladd summary{cursor:pointer;font-weight:600}#caladd summary span{font-weight:400;color:var(--mut)}#caladd li{margin:6px 0}.shelf form div{display:flex;gap:10px}.shelf form button{white-space:nowrap}
 #calmsg,#drvmsg{min-height:1.45em}
 #calgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:28px 22px}
 .cd{display:flex;flex-direction:column;gap:3px;min-width:0;align-items:flex-start}.cd b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.3}.cd .au{color:var(--mut);font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -173,6 +173,8 @@ footer .sp{flex:1}#dest{margin:0;max-width:44ch}#go{min-width:190px}
 @media (max-width:900px){#help{display:block}#gside{position:static;max-height:none;padding-bottom:0}#gtoc{display:flex;overflow-x:auto;gap:4px}#gtoc button{white-space:nowrap}.g3{gap:12px}#rail{overflow-x:auto}#rail button{flex:none}}
 @media (max-width:520px){#stage:has(>#drop:not([hidden])){height:620px}.gd{grid-template-columns:1fr}.gd dd{border:0;padding-top:0}.g3 svg{height:110px}#rail button{font-size:12px;width:62px}#rail .logo{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Chờ app đặt theme xong mới hiện, khỏi chớp trắng; quá 4 giây thì vẫn hiện */
+[data-wait]{background:#0f1434}[data-wait] body{visibility:hidden;animation:hien 0s 4s forwards}@keyframes hien{to{visibility:visible}}
 </style>
 </head>
 <body>
@@ -248,12 +250,13 @@ footer .sp{flex:1}#dest{margin:0;max-width:44ch}#go{min-width:190px}
 <span class="sp"></span><span id="dest" class="hint"></span><button id="dir">Chọn nơi lưu</button><button id="stop" hidden>Dừng</button><button class="main" id="go" disabled>Chuyển sang EPUB</button></footer>
 </main>
 <section class="shelf" id="cal" role="tabpanel" aria-labelledby="tab-cal" hidden><h1>Thư viện Calibre</h1><p class="need">Tab này chỉ dùng được trong bản exe trên Windows, vì trang web không được phép đụng tới thư viện Calibre trên máy bạn. Tải Xuong-Sach.exe ở mục Releases trên GitHub.</p>
-<div id="calbox" hidden><div class="bar" id="calbar"><select id="callib" aria-label="Thư viện"></select><input type="search" id="calq" placeholder="Tìm tên sách, tác giả, thẻ" aria-label="Tìm sách"><select id="calsort" aria-label="Sắp xếp"><option value="new">Mới thêm trước</option><option value="title">Theo tên sách</option><option value="author">Theo tác giả</option></select><span id="calcount" class="hint"></span><span class="sp"></span><button id="calre">Đọc lại</button><button id="calopen">Mở Calibre</button></div>
+<div id="calbox" hidden><div class="bar" id="calbar"><select id="callib" aria-label="Thư viện"></select><input type="search" id="calq" placeholder="Tìm tên sách, tác giả, thẻ" aria-label="Tìm sách"><select id="calsort" aria-label="Sắp xếp"><option value="new">Mới thêm trước</option><option value="title">Theo tên sách</option><option value="author">Theo tác giả</option></select><span id="calcount" class="hint"></span><span class="sp"></span><button id="calre">Đọc lại</button><button id="calswap" hidden>Chọn thư viện khác</button><button id="calopen">Mở Calibre</button></div>
 <form id="calset" hidden><p id="calwhy"></p><div><input type="text" id="calpath" placeholder="D:\Sách\Calibre Library" aria-label="Thư mục thư viện Calibre"><button class="main">Dùng thư mục này</button></div></form>
+<details id="caladd" hidden><summary>Gửi sách đã chuyển vào Calibre: <span id="caladdon"></span></summary><p>Trang web không tự sửa được thư viện, nên cách này nhờ Calibre tự thêm sách. Chỉ cần làm một lần.</p><ol><li>Tạo một thư mục trống trên máy, ví dụ <b>D:\Them vao Calibre</b>.</li><li>Trong Calibre, mở <b>Preferences › Adding books › Automatic adding</b>, chọn thư mục đó.</li><li>Ngay ở tab đó, bỏ dấu tích ở <b>Automatically convert added files to the preferred output format</b>. Nếu để nguyên, Calibre sẽ chuyển lại sách lần nữa và làm lệch trang. Bấm Apply rồi khởi động lại Calibre.</li><li>Bấm nút dưới đây và chọn đúng thư mục đó.</li></ol><p class="hint">Calibre thêm sách xong sẽ xoá file trong thư mục này, nên đừng để sách khác ở đó. Calibre phải đang mở thì sách mới vào, và sách vào thành một cuốn riêng cạnh cuốn gốc.</p><button class="main" id="caladdgo" hidden></button></details>
 <p id="calmsg" role="status"></p><div id="calgrid"></div><p id="calnone" class="hint" hidden></p><button id="calmore" hidden>Hiện thêm sách</button></div></section>
 <section class="shelf" id="drv" role="tabpanel" aria-labelledby="tab-drv" hidden><h1>Google Drive</h1><p class="need">Tab này chỉ dùng được trong bản exe trên Windows, vì trang web không được phép đụng tới thư mục Google Drive trên máy bạn. Tải Xuong-Sach.exe ở mục Releases trên GitHub.</p>
-<div id="drvbox" hidden><div class="bar" id="drvbar"><select id="drvroot" aria-label="Ổ Drive"></select><div id="drvpath"></div><span class="sp"></span><button id="drvhere">Lưu sách vào thư mục đang mở</button><button id="drvre">Đọc lại</button></div>
-<form id="drvset" hidden><p>Chưa thấy Google Drive trên máy này. Hãy cài phần mềm Google Drive cho máy tính, đăng nhập, rồi mở lại tab này. Nếu đã cài mà app không tự thấy, dán đường dẫn thư mục Drive vào đây.</p><div><input type="text" id="drvin" placeholder="G:\Drive của tôi" aria-label="Thư mục Google Drive"><button class="main">Dùng thư mục này</button></div></form>
+<div id="drvbox" hidden><div class="bar" id="drvbar"><select id="drvroot" aria-label="Ổ Drive"></select><div id="drvpath"></div><span class="sp"></span><button id="drvhere">Lưu sách vào thư mục đang mở</button><button id="drvre">Đọc lại</button><button id="drvswap" hidden>Chọn thư mục khác</button></div>
+<form id="drvset" hidden><p id="drvwhy">Chưa thấy Google Drive trên máy này. Hãy cài phần mềm Google Drive cho máy tính, đăng nhập, rồi mở lại tab này. Nếu đã cài mà app không tự thấy, dán đường dẫn thư mục Drive vào đây.</p><div><input type="text" id="drvin" placeholder="G:\Drive của tôi" aria-label="Thư mục Google Drive"><button class="main">Dùng thư mục này</button></div></form>
 <p class="hint" id="drvsave">Sách xuất ra được lưu vào: <b id="drvto"></b></p><p id="drvmsg" role="status"></p><div id="drvlist"></div></div></section>
 <section class="shelf" id="pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
 <div id="pctop"><h1>Cấu hình máy</h1><div id="pcbig"></div><p id="pcspec"></p></div>
@@ -263,5 +266,5 @@ footer .sp{flex:1}#dest{margin:0;max-width:44ch}#go{min-width:190px}
 <div id="toast" role="alert" hidden></div>
 <dialog id="log"><h2>Các phiên bản</h2><div></div><button id="logx">Đóng</button></dialog>
 <dialog id="zoom"><img alt="Xem đúng cỡ điểm ảnh"></dialog>
-<script src="app.js?v=2.11"></script>
+<script src="app.js?v=2.12"></script>
 </body></html>
