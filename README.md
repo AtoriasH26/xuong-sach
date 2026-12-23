@@ -9,7 +9,7 @@ Chuyển PDF, MOBI, AZW3, EPUB, CBZ, CBR và ảnh sang file vừa khít màn h�
 - Chạy ngay trong Chrome hoặc Edge, không cần cài đặt hay tài khoản
 - Cắt lề, phóng to và làm nét bằng AI, khử răng cưa, bộ lọc màu
 - AI tô màu cho truyện đen trắng (mô hình [ColorUNet-Manga](https://huggingface.co/PianoNic/ColorUNet-Manga-61M), giấy phép MIT)
-- Tab Chia chap, nén file: AI đọc tên chap rồi tách truyện thành từng chap, hoặc nén ảnh cho nhẹ. Đặt được số MB tối đa mỗi file, mở được file trên 4 GB
+- Tab Chia chap, nén file: AI đọc tên chap rồi tách truyện thành từng chap, hoặc nén ảnh cho nhẹ. Đặt được số MB tối đa mỗi file, mở được file trên 4 GB, tự bỏ trang và chap trùng
 - Ước tính dung lượng trước khi chuyển, chọn mức nén ảnh, tự chia file quá lớn
 - Sách được xử lý trên máy của bạn, không gửi lên máy chủ nào
 - Lấy sách từ thư viện Calibre hoặc thư mục Google Drive trên máy (Chrome, Edge trên máy tính)
