@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Thành phần mã nguồn mở: pdf.js (Apache-2.0), TensorFlow.js (Apache-2.0), foliate-js (MIT, John Factotum), fflate (MIT), node-unrar-js (MIT; UnRAR: chỉ dùng để giải nén), sql.js (MIT), Tesseract OCR và tesseract.js-core (Apache-2.0), MozJPEG và jSquash (BSD-3-Clause, Apache-2.0), Real-ESRGAN (BSD-3-Clause, Xintao Wang), Be Vietnam Pro (OFL-1.1), ONNX Runtime Web (MIT), ColorUNet-Manga (MIT, PianoNic). Toàn văn giấy phép: giay-phep.txt -->
+<!-- Thành phần mã nguồn mở: pdf.js (Apache-2.0), TensorFlow.js (Apache-2.0), foliate-js (MIT, John Factotum), fflate (MIT), node-unrar-js (MIT; UnRAR: chỉ dùng để giải nén), sql.js (MIT), Tesseract OCR và tesseract.js-core (Apache-2.0), MozJPEG và jSquash (BSD-3-Clause, Apache-2.0), Real-ESRGAN (BSD-3-Clause, Xintao Wang), waifu2x/nunif (MIT, nagadomi), ONNX Runtime Web (MIT), Be Vietnam Pro (OFL-1.1), ColorUNet-Manga (MIT, PianoNic). Toàn văn giấy phép: giay-phep.txt -->
 <html lang="vi" data-wait>
 <head>
 <meta charset="utf-8">
@@ -166,6 +166,7 @@ progress{appearance:none;width:100%;height:7px;border:0;border-radius:4px;overfl
 footer{position:relative;display:flex;gap:12px;align-items:center;padding:11px 18px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
 footer .sp{flex:1}#dest{margin:0;max-width:44ch}#go{min-width:190px}
 #allbar{position:absolute;left:0;right:0;top:-3px;height:4px;border-radius:0}
+#waitbox{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13.5px}#waitlist{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:4px}#waitlist li{display:flex;gap:8px;align-items:baseline}#waitlist li>span{flex:1;min-width:0;overflow-wrap:anywhere}#waitlist .warn{display:block}
 #toast{position:fixed;left:50%;bottom:84px;translate:-50%;background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:12px;max-width:min(560px,90vw);box-shadow:0 10px 34px #0006;z-index:9}
 .nav{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
 .nav input{width:200px;accent-color:var(--acc)}
@@ -240,7 +241,7 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <label class="ck"><input type="checkbox" id="halves">Chia mỗi trang làm hai nửa, đọc xoay ngang máy (chữ to hơn khoảng 1,3 lần, hợp PDF khổ A4)</label>
 <label class="ck"><input type="checkbox" id="rtl">Đọc từ phải sang trái (manga Nhật)</label></fieldset></details>
 <details class="grp" id="g-up" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Upscale và làm nét<span></span></summary><fieldset aria-label="Upscale và làm nét">
-<div class="row"><label for="up">Chế độ</label><select id="up"><optgroup label="Nét nhất (chậm)"><option value="max-anime">Nét nhất: truyện tranh</option><option value="max-scan">Nét nhất: bản scan, ảnh</option></optgroup><optgroup label="Cân bằng"><option value="animevideov3">AI cho truyện tranh</option><option value="general-x4v3">AI cho bản scan, ảnh</option></optgroup><option value="lanczos">Nhanh, không dùng AI</option></select></div>
+<div class="row"><label for="up">Chế độ</label><select id="up"><optgroup label="Nét nhất (chậm)"><option value="max">Nét nhất, giữ chữ rõ</option></optgroup><optgroup label="Cân bằng"><option value="animevideov3">AI cho truyện tranh</option><option value="general-x4v3">AI cho bản scan, ảnh</option></optgroup><option value="lanczos">Nhanh, không dùng AI</option></select></div>
 <p class="hint" id="gpu"></p>
 <label class="ck" id="dotsrow"><input type="checkbox" id="dots">Giữ chấm tram của manga (mảng xám làm bằng chấm nhỏ), không để AI làm nhoè</label>
 <div class="row"><label for="dejag">Khử răng cưa</label><select id="dejag"><option value="0">Tắt</option><option value="1">Vừa</option><option value="2">Mạnh (cho nét vẽ)</option></select></div>
@@ -251,15 +252,17 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <div class="row" id="airow" hidden><label for="aiSpeed">Mức tô màu</label><select id="aiSpeed"><option value="max">Đẹp nhất, tô kín, có sáng tối</option><option value="fast">Nhanh nhất</option><option value="normal">Bình thường</option><option value="slow">Chậm</option></select></div>
 <p class="hint" id="aihint" hidden><span id="aibest">Đẹp nhất tô bốn lượt rồi ghép lại, tóc và da kín màu, có sáng tối. Lâu gấp khoảng bốn lần mức Bình thường, nên dùng khi máy có card đồ hoạ.</span><span id="aifast">Nhanh nhất tô kín nhưng ít màu khác nhau, Chậm phân biệt nhiều màu hơn.</span> Dành cho truyện tranh. AI tự đoán màu, nên một nhân vật có thể đổi màu tóc, màu áo giữa các trang. Lần đầu cần nạp khoảng 90 MB. Trang có sẵn màu và sách chữ được giữ nguyên.</p>
 <div id="lookname" class="sub">Bộ lọc</div><input type="hidden" id="look"><div id="looks" role="group" aria-labelledby="lookname"></div>
-<p class="hint" id="lookhint" hidden>Trang này đen trắng nên chỉ nhận Nâu cổ điển và Xanh mực. Muốn dùng các bộ lọc khác, hãy bật AI tô màu ở trên.</p>
+<p class="hint" id="lookhint" hidden>Trang này đen trắng nên chỉ nhận Dark fantasy, Trăng máu, Thép lạnh, Nâu cổ điển và Xanh mực. Muốn dùng các bộ lọc khác, hãy bật AI tô màu ở trên.</p>
 <div class="row" id="lookrow" hidden><label for="lookAmt">Độ đậm lọc</label><span class="rng"><input type="range" id="lookAmt" min="10" max="100" step="5"><output></output></span></div>
 <div class="row"><label for="sat">Tươi màu</label><span class="rng"><input type="range" id="sat" min="1" max="2" step="0.05"><output></output></span></div>
 </div>
 <div class="row"><label for="gamma">Đậm chữ, nét</label><span class="rng"><input type="range" id="gamma" min="0.7" max="2" step="0.05"><output></output></span></div>
 <label class="ck"><input type="checkbox" id="contrast">Tự tăng tương phản, làm trắng nền giấy ố</label></fieldset></details>
 <details class="grp" id="g-out" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M4 17v3.500h16V17"/></svg>File xuất<span></span></summary><fieldset aria-label="File xuất">
-<div class="row" id="torow" hidden><label for="to">Lưu vào</label><select id="to"><option value="dl">Thư mục Downloads</option><option value="dir">Thư mục khác trên máy…</option><option value="cal">Thư viện Calibre</option><option value="drv">Google Drive</option><option value="usb" hidden>Máy đọc đang cắm USB</option></select></div>
+<div class="row" id="torow" hidden><label for="to">Lưu vào</label><select id="to"><option value="dl">Thư mục Downloads</option><option value="dir">Thư mục khác trên máy…</option><option value="cal">Thư viện Calibre</option><option value="drv">Google Drive</option><option value="usb" hidden>Máy đọc sách, cắm cáp là tự chép</option></select></div>
 <p class="hint" id="tohint" hidden></p><div class="bar" id="toact" hidden><button class="link" id="toset">Chọn thư mục khác</button><button class="link" id="toeject" hidden>Tháo máy an toàn</button></div>
+<label class="ck" id="ejectrow" hidden><input type="checkbox" id="autoeject">Chép xong thì tự tháo máy, để rút cáp luôn</label>
+<div id="waitbox" hidden><b id="waithead"></b><ul id="waitlist"></ul></div>
 <div class="row" id="kepubrow"><label for="kepub">Loại file</label><select id="kepub"><optgroup label="KEPUB, riêng cho Kobo"><option value="cal">KEPUB, gửi qua Calibre (.kepub)</option><option value="1">KEPUB, tự chép hoặc qua Drive (.kepub.epub)</option></optgroup><optgroup label="Loại khác"><option value="0">EPUB, cho sách chữ (.epub)</option><option value="cbz">CBZ, chỉ ảnh, cho truyện (.cbz)</option></optgroup></select></div>
 <div class="row" id="outrow"><label for="out">Loại file</label><select id="out"><option value="0">EPUB (.epub)</option><option value="cbz">CBZ, chỉ ảnh, cho truyện (.cbz)</option><option value="1">KEPUB, riêng cho Kobo (.kepub.epub)</option></select></div>
 <p class="hint" id="outhint"></p>
@@ -316,5 +319,5 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <dialog id="log"><h2>Các phiên bản</h2><p id="lognew" hidden></p><div></div><button id="logx">Đóng</button></dialog>
 <dialog id="sppage"><div class="bar"><b id="spptitle"></b><span class="sp"></span><button class="main" id="spcut">Bắt đầu phần mới từ trang này</button><button id="spjoin">Gộp với phần trước</button><button id="spdrop">Bỏ trang này</button><button id="spprev" aria-label="Trang trước">‹</button><button id="spnext" aria-label="Trang sau">›</button><button id="spclose">Đóng</button></div><div id="spimg"></div></dialog>
 <dialog id="zoom"><img alt="Xem đúng cỡ điểm ảnh"></dialog>
-<script src="app.js?v=2.19"></script>
+<script src="app.js?v=2.20"></script>
 </body></html>

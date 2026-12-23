@@ -15,7 +15,7 @@ Chuyển PDF, MOBI, AZW3, EPUB, CBZ, CBR và ảnh sang file vừa khít màn h�
 - Lấy sách từ thư viện Calibre hoặc thư mục Google Drive trên máy (Chrome, Edge trên máy tính), lưu thẳng vào thư mục bạn chọn trong Drive
 - Lỡ đóng trang khi đang chuyển thì lần sau làm tiếp từ trang đang dở
 - Lưu nhiều bộ cài đặt, tự điền tên bộ và số tập, chọn bìa
-- Bản exe: chép thẳng vào Kobo cắm USB, tự chuyển sách mới trong một thư mục, báo khi có bản mới
+- Bản exe: cắm Kobo vào là tự chép sách, tự chuyển sách mới trong một thư mục, báo khi có bản mới
 - Có tab Hướng dẫn trong app
 
 Kho này chỉ chứa bản đã dựng sẵn để chạy trên web. Giấy phép của các phần mềm mã nguồn mở được dùng: [giay-phep.txt](giay-phep.txt)
