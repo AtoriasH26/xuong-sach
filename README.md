@@ -12,7 +12,10 @@ Chuyển PDF, MOBI, AZW3, EPUB, CBZ, CBR và ảnh sang file vừa khít màn h�
 - Tab Chia chap, nén file: AI đọc tên chap rồi tách truyện thành từng chap, hoặc nén ảnh cho nhẹ. Đặt được số MB tối đa mỗi file, mở được file trên 4 GB, tự bỏ trang và chap trùng
 - Ước tính dung lượng trước khi chuyển, chọn mức nén ảnh, tự chia file quá lớn
 - Sách được xử lý trên máy của bạn, không gửi lên máy chủ nào
-- Lấy sách từ thư viện Calibre hoặc thư mục Google Drive trên máy (Chrome, Edge trên máy tính)
+- Lấy sách từ thư viện Calibre hoặc thư mục Google Drive trên máy (Chrome, Edge trên máy tính), lưu thẳng vào thư mục bạn chọn trong Drive
+- Lỡ đóng trang khi đang chuyển thì lần sau làm tiếp từ trang đang dở
+- Lưu nhiều bộ cài đặt, tự điền tên bộ và số tập, chọn bìa
+- Bản exe: chép thẳng vào Kobo cắm USB, tự chuyển sách mới trong một thư mục, báo khi có bản mới
 - Có tab Hướng dẫn trong app
 
 Kho này chỉ chứa bản đã dựng sẵn để chạy trên web. Giấy phép của các phần mềm mã nguồn mở được dùng: [giay-phep.txt](giay-phep.txt)
