@@ -89,7 +89,7 @@ main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0;mi
 .bk .d{color:var(--mut);font-size:12.5px}
 .bk .st{font-size:13px;text-align:right}
 .bk .x{border:0;background:none;padding:4px 8px;color:var(--mut)}
-#fluxbox{display:grid;gap:8px;padding:10px 12px;margin:4px 0 10px;border:1px solid var(--line);border-radius:10px}#fluxbox[hidden],#fluxbox [hidden]{display:none}#fluxbox p{margin:0}#refrow{display:grid;gap:8px}#refimg{max-width:100%;max-height:150px;border-radius:6px;display:block}
+#fluxbox{display:grid;gap:8px;padding:10px 12px;margin:4px 0 10px;border:1px solid var(--line);border-radius:10px}#fluxbox[hidden],#fluxbox [hidden]{display:none}#fluxbox p{margin:0}#refrow{display:grid;gap:8px}#refbox{display:flex;gap:8px}#refbox button{display:grid;gap:4px;justify-items:center;padding:6px;font-size:12px}#refbox img{height:92px;max-width:84px;object-fit:cover;border-radius:4px;display:block}#fluxnote{width:100%}
 progress{appearance:none;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--cta);transition:width .2s}
 #stage{position:relative;min-height:0;overflow:hidden;background:var(--desk)}
 #drop{position:absolute;inset:22px;border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);border-radius:20px;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px}
@@ -173,7 +173,7 @@ footer .sp{flex:1}#dest{margin:0;max-width:44ch}#go{min-width:190px}
 .nav input{width:200px;accent-color:var(--acc)}
 #zoom{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:auto}
 #zoom img{display:block;margin:auto;cursor:zoom-out}
-#log{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px 24px;width:min(480px,92vw);max-height:80vh;overflow:auto}#log h2{margin:0 0 8px;font-size:18px}#log h3{margin:14px 0 4px;font-size:14px}#log ul{margin:0 0 14px;padding-left:20px}
+#selfup{float:left;font-size:13px;padding:8px 0}#selfup[hidden]{display:none}#lognew .upgo{display:block;margin:10px 0}#lognew .upgo[hidden]{display:none}#log{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px 24px;width:min(480px,92vw);max-height:80vh;overflow:auto}#log h2{margin:0 0 8px;font-size:18px}#log h3{margin:14px 0 4px;font-size:14px}#log ul{margin:0 0 14px;padding-left:20px}
 [hidden]{display:none!important}
 @media (max-width:1180px){.bk{grid-template-columns:40px minmax(0,1fr) 160px 150px 34px;gap:10px}}
 @media (max-width:900px){html,body{height:auto}body{display:flex;flex-direction:column}main{display:block}aside{order:3;border:0;overflow:visible}
@@ -258,8 +258,9 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <p class="hint" id="aihint" hidden><span id="aibest">Kỹ thì tô bốn lượt rồi ghép lại, màu kín hơn. Lâu gấp khoảng bốn lần mức Bình thường, nên dùng khi máy có card đồ hoạ. <span id="aimore"></span></span><span id="aifast">Nhanh nhất tô kín nhưng ít màu khác nhau, Chậm phân biệt nhiều màu hơn.</span> Dành cho truyện tranh. AI tự đoán màu, nên một nhân vật có thể đổi màu tóc, màu áo giữa các trang. Lần đầu cần nạp khoảng 90 MB. Trang có sẵn màu và sách chữ được giữ nguyên.</p>
 <div id="fluxbox" hidden><p class="hint">FLUX hiểu hình vẽ nên tô đúng da, tóc, quần áo, đồ vật và màu nằm gọn trong nét. Nét và chữ lấy từ trang gốc nên không bị nhoè.</p>
 <progress id="fluxbar" value="0" hidden aria-label="Tải bộ màu"></progress><p class="hint" id="fluxhint" role="status">Đang kiểm tra…</p><div class="bar"><button id="fluxget" hidden></button><button class="link" id="fluxdrop" hidden>Xoá bộ màu</button></div>
-<div id="refrow" hidden><b>Ảnh màu mẫu</b><p class="hint">Chọn một ảnh màu có các nhân vật chính, ví dụ bìa hay trang màu của bộ truyện, để tóc, da, áo giống nhau ở mọi trang. Không có mẫu thì mỗi trang tự đoán màu.</p>
-<div id="refbox" hidden><img id="refimg" alt="Ảnh màu mẫu đang dùng"></div><div class="bar"><button class="link" id="refpick">Chọn ảnh…</button><button class="link" id="refpage">Lấy trang đang xem</button><button class="link" id="refdrop" hidden>Bỏ mẫu</button></div><input type="file" id="reffile" accept="image/*" hidden></div></div>
+<div id="refrow" hidden><b>Giữ màu nhân vật</b><p class="hint" id="refhint" role="status"></p><div id="refbox" hidden></div>
+<div class="bar"><button class="link" id="refpick">Thêm ảnh mẫu…</button><button class="link" id="refpage">Lấy trang đang xem làm mẫu</button><button class="link" id="refroll">Tô kiểu màu khác</button></div>
+<label for="fluxnote">Ghi chú màu, không bắt buộc</label><input type="text" id="fluxnote" maxlength="300" autocomplete="off" placeholder="cậu bé tết tóc: tóc vàng, áo khoác đỏ"><input type="file" id="reffile" accept="image/*" multiple hidden></div></div>
 <div id="lookname" class="sub">Bộ lọc</div><input type="hidden" id="look"><div id="looks" role="group" aria-labelledby="lookname"></div>
 <p class="hint" id="lookhint" hidden>Trang này đen trắng nên chỉ nhận Dark fantasy, Trăng máu, Thép lạnh, Nâu cổ điển và Xanh mực. Muốn dùng các bộ lọc khác, hãy bật AI tô màu ở trên.</p>
 <div class="row" id="lookrow" hidden><label for="lookAmt">Độ đậm lọc</label><span class="rng"><input type="range" id="lookAmt" min="10" max="100" step="5"><output></output></span></div>
@@ -326,8 +327,8 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <div id="toast" role="alert" hidden></div>
 <dialog id="joindlg"><form id="joinform"><h2>Gộp thành một cuốn</h2><p class="hint">Mỗi chap là một mục trong mục lục. Kiểm tra thứ tự và tên rồi bấm gộp.</p><label>Tên cuốn<input type="text" id="jointitle" maxlength="200"></label><div id="joinlist"></div><div class="bar"><span class="sp"></span><button type="button" id="joinx">Thôi</button><button class="main" id="joinok"></button></div></form></dialog>
 <dialog id="pick"><h2 id="picktitle"></h2><p class="hint" id="pickhint"></p><div class="bar"><select id="pickroot" aria-label="Ổ hoặc thư mục gốc"></select><div id="pickpath"></div></div><div id="picklist"></div><p id="pickmsg" role="status"></p><form id="pickmake"><input type="text" id="picknew" maxlength="100" placeholder="Tên thư mục mới" aria-label="Tên thư mục mới"><button>Tạo thư mục</button></form><div class="bar"><span class="sp"></span><button id="pickx">Thôi</button><button class="main" id="pickok"></button></div></dialog>
-<dialog id="log"><h2>Các phiên bản</h2><p id="lognew" hidden></p><div></div><button id="logx">Đóng</button></dialog>
+<dialog id="log"><h2>Các phiên bản</h2><p id="lognew" hidden></p><div></div><label id="selfup" hidden><input type="checkbox"> Tự tải bản mới khi có</label><button id="logx">Đóng</button></dialog>
 <dialog id="sppage"><div class="bar"><b id="spptitle"></b><span class="sp"></span><button class="main" id="spcut">Bắt đầu phần mới từ trang này</button><button id="spjoin">Gộp với phần trước</button><button id="spdrop">Bỏ trang này</button><button id="spprev" aria-label="Trang trước">‹</button><button id="spnext" aria-label="Trang sau">›</button><button id="spclose">Đóng</button></div><div id="spimg"></div></dialog>
 <dialog id="zoom"><img alt="Xem đúng cỡ điểm ảnh"></dialog>
-<script src="app.js?v=2.24"></script>
+<script src="app.js?v=2.25"></script>
 </body></html>
