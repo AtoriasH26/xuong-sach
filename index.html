@@ -89,6 +89,7 @@ main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0;mi
 .bk .d{color:var(--mut);font-size:12.5px}
 .bk .st{font-size:13px;text-align:right}
 .bk .x{border:0;background:none;padding:4px 8px;color:var(--mut)}
+#fluxbox{display:grid;gap:8px;padding:10px 12px;margin:4px 0 10px;border:1px solid var(--line);border-radius:10px}#fluxbox[hidden],#fluxbox [hidden]{display:none}#fluxbox p{margin:0}#refrow{display:grid;gap:8px}#refimg{max-width:100%;max-height:150px;border-radius:6px;display:block}
 progress{appearance:none;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--cta);transition:width .2s}
 #stage{position:relative;min-height:0;overflow:hidden;background:var(--desk)}
 #drop{position:absolute;inset:22px;border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);border-radius:20px;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px}
@@ -252,9 +253,13 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <div class="row"><label for="sharp">Độ nét</label><span class="rng"><input type="range" id="sharp" min="0" max="1.5" step="0.1"><output></output></span></div></fieldset></details>
 <details class="grp" id="g-skin" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18c2 0 3-1.500 3-4 0-5-4-9-9-9z"/><path d="M7.500 12.500v.01M9 8v.01M14 7v.01M17.500 10.500v.01" stroke-width="2.600"/></svg>Tô màu AI và bộ lọc<span></span></summary><fieldset aria-label="Tô màu AI và bộ lọc">
 <p class="hint" id="monohint" hidden></p>
-<div id="colorbox"><div class="row"><label for="color">Chế độ màu</label><select id="color"><option value="auto">Giữ màu nếu có</option><option value="gray">Chuyển hết sang đen trắng</option><option value="ai">AI tô màu (thử nghiệm)</option></select></div>
-<div class="row" id="airow" hidden><label for="aiSpeed">Mức tô màu</label><select id="aiSpeed"><option value="max">Đẹp nhất, tô kín, có sáng tối</option><option value="fast">Nhanh nhất</option><option value="normal">Bình thường</option><option value="slow">Chậm</option></select></div>
-<p class="hint" id="aihint" hidden><span id="aibest">Đẹp nhất tô bốn lượt rồi ghép lại, tóc và da kín màu, có sáng tối. Lâu gấp khoảng bốn lần mức Bình thường, nên dùng khi máy có card đồ hoạ.</span><span id="aifast">Nhanh nhất tô kín nhưng ít màu khác nhau, Chậm phân biệt nhiều màu hơn.</span> Dành cho truyện tranh. AI tự đoán màu, nên một nhân vật có thể đổi màu tóc, màu áo giữa các trang. Lần đầu cần nạp khoảng 90 MB. Trang có sẵn màu và sách chữ được giữ nguyên.</p>
+<div id="colorbox"><div class="row"><label for="color">Chế độ màu</label><select id="color"><option value="auto">Giữ màu nếu có</option><option value="gray">Chuyển hết sang đen trắng</option><option value="ai">AI tô màu</option></select></div>
+<div class="row" id="airow" hidden><label for="aiSpeed">Mức tô màu</label><select id="aiSpeed"><option value="flux">Đẹp nhất (FLUX)</option><option value="max">Kỹ, tô bốn lượt</option><option value="fast">Nhanh nhất</option><option value="normal">Bình thường</option><option value="slow">Chậm</option></select></div>
+<p class="hint" id="aihint" hidden><span id="aibest">Kỹ thì tô bốn lượt rồi ghép lại, màu kín hơn. Lâu gấp khoảng bốn lần mức Bình thường, nên dùng khi máy có card đồ hoạ. <span id="aimore"></span></span><span id="aifast">Nhanh nhất tô kín nhưng ít màu khác nhau, Chậm phân biệt nhiều màu hơn.</span> Dành cho truyện tranh. AI tự đoán màu, nên một nhân vật có thể đổi màu tóc, màu áo giữa các trang. Lần đầu cần nạp khoảng 90 MB. Trang có sẵn màu và sách chữ được giữ nguyên.</p>
+<div id="fluxbox" hidden><p class="hint">FLUX hiểu hình vẽ nên tô đúng da, tóc, quần áo, đồ vật và màu nằm gọn trong nét. Nét và chữ lấy từ trang gốc nên không bị nhoè.</p>
+<progress id="fluxbar" value="0" hidden aria-label="Tải bộ màu"></progress><p class="hint" id="fluxhint" role="status">Đang kiểm tra…</p><div class="bar"><button id="fluxget" hidden></button><button class="link" id="fluxdrop" hidden>Xoá bộ màu</button></div>
+<div id="refrow" hidden><b>Ảnh màu mẫu</b><p class="hint">Chọn một ảnh màu có các nhân vật chính, ví dụ bìa hay trang màu của bộ truyện, để tóc, da, áo giống nhau ở mọi trang. Không có mẫu thì mỗi trang tự đoán màu.</p>
+<div id="refbox" hidden><img id="refimg" alt="Ảnh màu mẫu đang dùng"></div><div class="bar"><button class="link" id="refpick">Chọn ảnh…</button><button class="link" id="refpage">Lấy trang đang xem</button><button class="link" id="refdrop" hidden>Bỏ mẫu</button></div><input type="file" id="reffile" accept="image/*" hidden></div></div>
 <div id="lookname" class="sub">Bộ lọc</div><input type="hidden" id="look"><div id="looks" role="group" aria-labelledby="lookname"></div>
 <p class="hint" id="lookhint" hidden>Trang này đen trắng nên chỉ nhận Dark fantasy, Trăng máu, Thép lạnh, Nâu cổ điển và Xanh mực. Muốn dùng các bộ lọc khác, hãy bật AI tô màu ở trên.</p>
 <div class="row" id="lookrow" hidden><label for="lookAmt">Độ đậm lọc</label><span class="rng"><input type="range" id="lookAmt" min="10" max="100" step="5"><output></output></span></div>
@@ -324,5 +329,5 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <dialog id="log"><h2>Các phiên bản</h2><p id="lognew" hidden></p><div></div><button id="logx">Đóng</button></dialog>
 <dialog id="sppage"><div class="bar"><b id="spptitle"></b><span class="sp"></span><button class="main" id="spcut">Bắt đầu phần mới từ trang này</button><button id="spjoin">Gộp với phần trước</button><button id="spdrop">Bỏ trang này</button><button id="spprev" aria-label="Trang trước">‹</button><button id="spnext" aria-label="Trang sau">›</button><button id="spclose">Đóng</button></div><div id="spimg"></div></dialog>
 <dialog id="zoom"><img alt="Xem đúng cỡ điểm ảnh"></dialog>
-<script src="app.js?v=2.23"></script>
+<script src="app.js?v=2.24"></script>
 </body></html>
