@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Đo tốc độ</title><p>Trang đo tốc độ tạm thời, sẽ bị xoá.</p>
+<script type="module">
+const G = 'https://raw.githubusercontent.com/AtoriasH26/xuong-sach/thu/'
+const get = async f => { const r = await fetch(G + f); if (!r.ok) throw new Error(f + ' ' + r.status); const b = new Uint8Array(await r.arrayBuffer()); if (!f.endsWith('.gz')) return b; return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }
+const ort = window.ort = await import(URL.createObjectURL(new Blob([await get('ort.mjs')], { type: 'text/javascript' })))
+ort.env.wasm.numThreads = 1; ort.env.wasm.wasmBinary = (await get('ort.gz')).buffer; ort.env.logLevel = 'error'
+const S = window.S = {}
+window.nap = async (k, f, o = {}) => { const t = performance.now(); S[k] = await ort.InferenceSession.create(await get(f), { executionProviders: ['webgpu'], graphOptimizationLevel: 'all', ...o }); return Math.round(performance.now() - t) }
+// n lượt, inf: số lượt gửi chồng nhau; keep: để kết quả trên card
+window.doi = async (k, B, T, half, n = 6) => {
+  const s = S[k], a = new (half ? Float16Array : Float32Array)(B * 3 * T * T); for (let i = 0; i < a.length; i++) a[i] = (i * 7919 % 256) / 255
+  const go = async () => { const t = performance.now(), r = await s.run({ x: new ort.Tensor(half ? 'float16' : 'float32', a, [B, 3, T, T]) }), y = r[s.outputNames[0]]; const a1 = performance.now(); const d = y.location === 'gpu-buffer' ? await y.getData() : y.data; const e = performance.now(); y.dispose?.(); return [a1 - t, e - a1, +d[1000]] }
+  await go(); const l = []; for (let i = 0; i < n; i++) l.push(await go()); l.sort((p, q) => p[0] + p[1] - q[0] - q[1]); return l[n >> 1].map(v => Math.round(v * 10) / 10)
+}
+window.xong = 1
+</script>
