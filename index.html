@@ -272,7 +272,7 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <label class="ck"><input type="checkbox" id="rtl">Đọc từ phải sang trái (manga Nhật)</label></fieldset></details>
 <details class="grp" id="g-up" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Upscale và làm nét<span></span></summary><fieldset aria-label="Upscale và làm nét">
 <div class="row"><label for="up">Chế độ</label><select id="up"><optgroup label="Nét nhất (chậm)"><option value="fine">Siêu chi tiết</option><option value="max">Nét nhất, giữ chữ rõ</option></optgroup><optgroup label="Cân bằng"><option value="animevideov3">AI cho truyện tranh</option><option value="general-x4v3">AI cho bản scan, ảnh</option></optgroup><option value="lanczos">Nhanh, không dùng AI</option></select></div>
-<div id="netbox" hidden><p class="hint">Mạng Kandinsky ImageSR vẽ lại chi tiết của hình: tóc, vải, bóng đổ, chấm tram. Chữ vẫn lấy từ mức Nét nhất nên không bị sai dấu. Hình rõ hơn nhưng có thể có chi tiết nhỏ do AI tự thêm.</p>
+<div id="netbox" hidden><p class="hint">Mạng Kandinsky ImageSR vẽ lại chi tiết của hình: tóc, vải, bóng đổ. Chữ và chấm tram vẫn lấy từ mức Nét nhất nên không bị sai dấu, không bị nhoè. Hình rõ hơn nhưng có thể có chi tiết nhỏ do AI tự thêm.</p>
 <progress id="netbar" value="0" hidden aria-label="Tải bộ làm nét"></progress><p class="hint" id="nethint" role="status">Đang kiểm tra…</p><div class="bar"><button id="netget" hidden></button><button class="link" id="netdrop" hidden>Xoá bộ làm nét</button></div></div>
 <div class="row"><label for="coverup">Bìa sách</label><select id="coverup"><option value="max">Nét nhất, giữ chữ rõ</option><option value="">Như các trang khác</option></select></div>
 <p class="hint" id="coverhint">Bìa được làm riêng ở mức Nét nhất, dùng cho cả truyện và sách chữ. Muốn chỉ làm đẹp bìa thì để Chế độ là “Nhanh, không dùng AI”.</p>
@@ -391,5 +391,5 @@ footer{position:fixed;inset:auto 0 0;z-index:4;padding:9px 14px calc(9px + env(s
 <dialog id="log"><h2>Các phiên bản</h2><p id="lognew" hidden></p><div></div><label id="selfup" hidden><input type="checkbox"> Tự tải bản mới khi có</label><button id="logx">Đóng</button></dialog>
 <dialog id="sppage"><div class="bar"><b id="spptitle"></b><span class="sp"></span><button class="main" id="spcut">Bắt đầu phần mới từ trang này</button><button id="spjoin">Gộp với phần trước</button><button id="spdrop">Bỏ trang này</button><button id="spprev" aria-label="Trang trước">‹</button><button id="spnext" aria-label="Trang sau">›</button><button id="spclose">Đóng</button></div><div id="spimg"></div></dialog>
 <dialog id="zoom"><img alt="Xem đúng cỡ điểm ảnh"></dialog>
-<script src="app.js?v=2.31"></script>
+<script src="app.js?v=2.32"></script>
 </body></html>
